@@ -89,5 +89,5 @@ export const EDGE_MODELS = {
     ring(28, (a, i) => { const q = i % 3, r = 2.5 + q * 1.3, y = q === 0 ? 1.5 : q === 1 ? 0.8 : 0.25; b.c('#5c4636').cyl(Math.cos(a) * r, y - 0.2, Math.sin(a) * r, 0.05, 0.07, 0.7, 5).c(['#5c8a40', '#4f7a3c', '#6a9a48'][q]).cone(Math.cos(a) * r, y + 0.2, Math.sin(a) * r, 0.45, 1.4, 8); });
   },
 };
-function crowd(b, n, w, d, y) { for (let i = 0; i < n; i++) b.c(['#c9443a', '#3f6ea8', '#e4d8b8', '#5d7a52', '#dba23c', '#7b4b73'][i % 6]).cyl((b.r() - 0.5) * 2 * w, y, (b.r() - 0.5) * 2 * d, 0.05, 0.07, 0.24, 6); }
+function crowd(b, n, w, d, y) { for (let i = 0; i < n; i++) { const x = (b.r() - 0.5) * 2 * w, z = (b.r() - 0.5) * 2 * d; b.c('#26262b').box(x, y, z, 0.07, 0.15, 0.05).c(['#c9443a', '#3f6ea8', '#e4d8b8', '#5d7a52', '#dba23c', '#7b4b73'][i % 6]).cyl(x, y + 0.12, z, 0.042, 0.062, 0.2, 7).c('#d9a583').ball(x, y + 0.365, z, 0.04).c(['#2b2019', '#5a3c22', '#8a6a3c'][i % 3]).dome(x, y + 0.372, z, 0.043); } }
 function jet(b, x, z, r, c) { b.at(x, 0.32, z, r, () => { b.c(c, 'shine').box(0, 0, 0, 0.26, 0.28, 2.3).cone(0, 0.02, 1.1, 0.13, 0.05, 8).c('#c9ced2').box(0, 0.06, 0.05, 2.3, 0.05, 0.42).box(0, 0.25, -1.05, 0.8, 0.04, 0.25).c('#2f5f9f').box(0, 0.2, -1.05, 0.05, 0.55, 0.32); }); }

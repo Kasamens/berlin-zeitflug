@@ -30,11 +30,16 @@ Then open http://localhost:8820.
 | `data/map.json` | The finely drawn inner city: real streets, water, parks, railways and district borders, from OpenStreetMap |
 | `js/geo.js` | Loads the map, plus the Wall and helpers for distances and areas |
 | `js/city.js` | Ground, houses, trees, sky and light for each year |
+| `js/look.js` | Painted house fronts, ruins, roofs, balconies, moving water, clouds and night light on the landmarks |
+| `js/people.js` | People walking in the streets and the crowds of November 1989 |
+| `js/wall.js` | The Berlin Wall with its round top and its graffiti |
+| `js/street.js` | Cars, buses and carts for each year, boats and street lamps |
+| `js/weather.js` | Rain, dust, snow and falling leaves |
 | `js/outer.js` | Land, streets, lakes, houses, woods and the Wall outside the inner city |
 | `js/fabric.js`, `js/band.js` | Where houses and trees fit between the streets, bridges, long ribbons such as rivers and tracks |
 | `js/rails.js` | Ringbahn, S-Bahn, U-Bahn and trams: tracks, stations, trains, and which lines run in which year |
 | `js/landmarks.js` | One model per place, drawn differently per year |
-| `js/bird.js` | Akoo |
+| `js/bird.js` | Akoo: feathers, face, wings and tail, and how they move |
 | `js/state.js` | Saved progress (in the browser, key `berlin:v1`) and points |
 | `js/main.js` | Flying, camera, panels, quiz, districts, Ringbahn ride, passport, map |
 | `tools/make_map.py`, `tools/make_outer.py` | Turn raw OpenStreetMap downloads into the two map files. The game does not need them to run. |

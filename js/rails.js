@@ -1,6 +1,7 @@
 // Everything on rails (and the cars): the Ringbahn, the Stadtbahn, elevated U-Bahn, trams. Trains stop at stations.
 import * as T from '../vendor/three/three.module.js';
 import * as G from './geo.js';
+import { vehicles } from './street.js';
 import { RING } from './districts.js';
 import { band } from './band.js';
 import { PLACES } from './data.js';
@@ -58,7 +59,7 @@ export class Rails {
   autos(lite) {
     const r = G.rng(31), roads = G.ROADS.filter(q => q.c > 0 && q.c < 3).map(q => ({ t: G.track(q.p), c: q.c })).filter(q => q.t.len > 14), total = l => l.reduce((a, q) => a + q.t.len, 0), sum = total(roads), out = G.OUT.roads.filter(q => q.c > 0 && q.c < 3).map(q => ({ t: G.track(q.p), c: q.c })).filter(q => q.t.len > 14), sum2 = total(out), inner = lite ? 160 : 420, n = this.nA = lite ? 260 : 820; this.au = [];
     for (let i = 0; i < n; i++) { const list = i < inner ? roads : out; let k = r() * (i < inner ? sum : sum2), j = 0; while (k > list[j].t.len && j < list.length - 1) k -= list[j++].t.len; const o = list[j]; o.t.at(k, V); this.au.push({ t: o.t, s: k, d: r() < 0.5 ? 1 : -1, v: 5 + r() * 4, w: G.ROADW[o.c] * 0.24, west: G.isWest(V[0], V[1]), c: r() }); }
-    const m = c => new T.MeshStandardMaterial({ color: c, roughness: 0.5 }); this.aB = new T.InstancedMesh(new T.BoxGeometry(0.22, 0.11, 0.48).translate(0, 0.09, 0), m('#fff'), n); this.aT = new T.InstancedMesh(new T.BoxGeometry(0.19, 0.1, 0.25).translate(0, 0.19, -0.02), m('#3a4148'), n); [this.aB, this.aT].forEach(x => { x.frustumCulled = false; this.g.add(x); });
+    const m = c => new T.MeshStandardMaterial({ color: c, roughness: 0.5 }); const V0 = this.veh = vehicles(); this.aB = new T.InstancedMesh(V0.sets[5][0], V0.mat, n); this.aT = new T.InstancedMesh(V0.sets[5][1], V0.mat, 80); this.aT.setColorAt(0, new T.Color('#fff')); [this.aB, this.aT].forEach(x => { x.frustumCulled = false; this.g.add(x); });
   }
   setEra(i) {
     this.era = i; const c = new T.Color(), looks = { S: i === 0 ? ['#5b3a28', '#7a5238'] : [RED, OCHRE], U: [i ? YEL : '#d9b53a', i ? YEL : '#e8d49a'], T: i === 0 ? ['#7c5a34', '#e9dcbc'] : i > 2 ? (i === 5 ? [YEL, YEL] : ['#d8643a', '#efe6cf']) : ['#d9b53a', '#efe2b4'] };
@@ -68,7 +69,7 @@ export class Rails {
     this.lines.forEach(t => { const on = !(t.since > i); t.m.forEach(m => { m.visible = on; }); }); { const z = new T.Matrix4().makeScale(0, 0, 0), M = new T.Matrix4(); if (!this.keep) this.keep = [this.st.plat, this.st.roof, this.st.post].map(m => m.instanceMatrix.array.slice()); [this.st.plat, this.st.roof, this.st.post].forEach((m, j) => { this.st.P.forEach(([t, , from], k) => [0, 1].forEach(q => m.setMatrixAt(k * 2 + q, i < Math.max(from, t.since || 0) || (i === 2 && j && k % 3) ? z : M.fromArray(this.keep[j], (k * 2 + q) * 16)))); m.instanceMatrix.needsUpdate = true; }); }
     this.signs.forEach(([m, p], k) => { m.visible = p.visible = k ? i === 5 : i > 0; });
     const pal = i === 0 ? ['#2b2522', '#3a2a22', '#4b3a2a'] : i === 1 ? ['#22262b', '#4a2526', '#2f3b33', '#5a4a34'] : i === 2 ? ['#5b5f45', '#6b6a4c'] : ['#c9443a', '#e8e4d8', '#3f6ea8', '#d9a23c', '#5d7a52', '#8a8f94'], ost = ['#bcd3d6', '#e6dfc3', '#9fb8a0', '#d9c08a', '#c9d3da'], now = ['#e9ebec', '#2b2e33', '#8b9197', '#b8322c', '#2f5f96', '#f4f4f2', '#54595f']; const share = [0.12, 0.35, 0.03, 0.75, 0.7, 1][i];
-    this.au.forEach((a, k) => { a.on = a.c < share; const p = i === 5 ? now : i > 2 && !a.west ? ost : pal; this.aB.setColorAt(k, c.set(p[k % p.length]).multiplyScalar(dusk)); }); this.aB.instanceColor.needsUpdate = true; this.first = true;
+    this.aB.geometry = this.veh.sets[i][0]; this.aT.geometry = this.veh.sets[i][1]; this.au.forEach((a, k) => { a.on = a.c < share; a.big = k % 13 === 5; const p = i === 5 ? now : i > 2 && !a.west ? ost : pal; a.col = new T.Color(p[k % p.length]).multiplyScalar(dusk); }); this.first = true;
   }
   step(t, dt, slow) { // one train, one moment
     if (!t.on) return; if (t.wait > 0) { t.wait -= dt; return; } const L = t.t, len = L.len; let d = 1e9, w = -1; for (let i = 0; i < L.stops.length; i++) { if (L.from && L.from[i] > this.era) continue; let q = (L.stops[i] - t.s) * t.d; if (L.closed) q = ((q % len) + len) % len; if (q > 0.03 && q < d) { d = q; w = i; } } const loop = t.r[0] < -1e8; if (!loop) { const e = t.d > 0 ? t.r[1] - t.s : t.s - t.r[0]; if (e < d) { d = Math.max(0, e); w = -2; } }
@@ -89,7 +90,7 @@ export class Rails {
       for (let k = 0; k < 4; k++, u++) { if (this.era !== 0 || t.look !== 'S' || !t.on || !t.x) { this.puff.setMatrixAt(u, z); continue; } const a = (time * 0.9 + k * 0.25 + t.id * 0.13) % 1, q = 0.35 + a * 1.3; this.puff.setMatrixAt(u, M.compose(v.set(t.x - t.dx * a * (t.v * 0.12 + 0.4), (t.my || t.t.y) + 1.1 + a * 2, t.z - t.dz * a * (t.v * 0.12 + 0.4)), Q.identity(), _s.set(q, q, q))); }
     }
     [this.body, this.top, this.win, this.puff].forEach(m => { m.instanceMatrix.needsUpdate = true; });
-    this.au.forEach((a, k) => { if (!a.on) { this.aB.setMatrixAt(k, z); this.aT.setMatrixAt(k, z); return; } a.s += a.d * a.v * dt * (still ? 0 : 1); if (a.s > a.t.len - 0.5) { a.d = -1; } if (a.s < 0.5) a.d = 1; a.t.at(a.s, V); const dx = V[2] * a.d, dz = V[3] * a.d; M.compose(v.set(V[0] - dz * a.w, 0.05, V[1] + dx * a.w), Q.setFromAxisAngle(_up, Math.atan2(dx, dz)), _one); this.aB.setMatrixAt(k, M); this.aT.setMatrixAt(k, M); }); this.aB.instanceMatrix.needsUpdate = this.aT.instanceMatrix.needsUpdate = true;
+    let nb = 0, nt = 0; const far = cam ? 95 + cam.y * 0.8 : 1e9; for (const a of this.au) { if (!a.on) continue; a.s += a.d * a.v * dt * (still ? 0 : 1) * (this.era ? 0.75 : 0.4); if (a.s > a.t.len - 0.5) a.d = -1; if (a.s < 0.5) a.d = 1; a.t.at(a.s, V); if (cam && Math.abs(V[0] - cam.x) + Math.abs(V[1] - cam.z) > far * 1.3) continue; const dx = V[2] * a.d, dz = V[3] * a.d, big = a.big && nt < 80, mesh = big ? this.aT : this.aB, n = big ? nt++ : nb++; M.compose(v.set(V[0] - dz * a.w, 0.03, V[1] + dx * a.w), Q.setFromAxisAngle(_up, Math.atan2(dx, dz)), _one); mesh.setMatrixAt(n, M); mesh.setColorAt(n, a.col); } this.aB.count = nb; this.aT.count = nt; [this.aB, this.aT].forEach(m => { m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; });
   }
   // the ring train that will be at this stop next (or nearest to a point)
   nearest(x, z) { let b = null, m = 1e9; for (const t of this.trains) if (t.t === this.ring && t.on && t.mx !== undefined) { const d = Math.hypot(t.mx - x, t.mz - z); if (d < m) { m = d; b = t; } } return b; }

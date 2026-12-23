@@ -26,9 +26,9 @@ export function masks(rails, places, blockers) {
 export class Tiles {
   constructor(group, geo, mat, items, shadow, size = 110) {
     this.at = []; this.geo = geo; this.mat = mat; const by = new Map(); items.forEach((o, i) => { const k = Math.floor(o.x / size) + ',' + Math.floor(o.z / size); if (!by.has(k)) by.set(k, []); by.get(k).push(i); });
-    this.meshes = [...by.values()].map(l => { const m = new T.InstancedMesh(geo, mat, l.length); let a = 1e9, b = -1e9, c = 1e9, d = -1e9; l.forEach((i, n) => { this.at[i] = [m, n]; const o = items[i]; a = Math.min(a, o.x); b = Math.max(b, o.x); c = Math.min(c, o.z); d = Math.max(d, o.z); }); m.boundingSphere = new T.Sphere(new T.Vector3((a + b) / 2, 1, (c + d) / 2), Math.hypot(b - a, d - c) / 2 + 6); m.castShadow = shadow; m.receiveShadow = shadow; group.add(m); return m; });
+    this.meshes = [...by.values()].map(l => { const m = new T.InstancedMesh(geo, mat, l.length); let a = 1e9, b = -1e9, c = 1e9, d = -1e9; l.forEach((i, n) => { this.at[i] = [m, n]; const o = items[i]; a = Math.min(a, o.x); b = Math.max(b, o.x); c = Math.min(c, o.z); d = Math.max(d, o.z); }); m.bb = [a, b, c, d]; m.boundingSphere = new T.Sphere(new T.Vector3((a + b) / 2, 1, (c + d) / 2), Math.hypot(b - a, d - c) / 2 + 6); m.castShadow = shadow; m.receiveShadow = shadow; group.add(m); return m; });
   }
-  far(cam, near, geo, low, hide) { for (const m of this.meshes) { const s = m.boundingSphere, d = Math.hypot(s.center.x - cam.x, cam.y, s.center.z - cam.z) - s.radius; m.geometry = d > near ? low : geo; m.visible = !(hide && d > hide); } } // simpler shapes in the distance
+  far(cam, near, geo, low, hide) { for (const m of this.meshes) { const b = m.bb, d = Math.hypot(Math.max(0, b[0] - cam.x, cam.x - b[1]), cam.y, Math.max(0, b[2] - cam.z, cam.z - b[3])); m.geometry = d > near ? low : geo; m.visible = !(hide && d > hide); } } // simpler shapes in the distance
   set(i, mx, col) { const [m, n] = this.at[i]; m.setMatrixAt(n, mx); if (col) m.setColorAt(n, col); }
   done() { this.meshes.forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }); }
 }
@@ -41,7 +41,7 @@ export function plots(M, blocks, lite) {
   const out = [], r = G.rng(21), ring = [...G.RINGLINE], hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
   const fits = (x, z, c, s, l, d) => { for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { const a = i / 2 * (l / 2 - 0.15), b = j * (d / 2 - 0.12); if (M.build.has(x + a * c - b * s, z + a * s + b * c)) return false; } return !blocks(x, z, 1.2); };
   const stamp = (x, z, c, s, l, d) => { for (let a = -l / 2; a <= l / 2; a += 0.34) for (let b = -d / 2; b <= d / 2; b += 0.34) M.build.put(x + a * c - b * s, z + a * s + b * c); };
-  const add = (x, z, c, s, len, dep, h, dist, kind, road) => { const w = G.near(x, z, G.WALL), cx = Math.floor(x / 8), cz = Math.floor(z / 8); out.push({ x, z, len, dep, rot: -Math.atan2(s, c), h, s: r(), c: r(), k: r(), cell: hash(cx, cz), kind, road, d: dist, west: w.side > 0, wd: w.d, mid: Math.hypot((x - 40) / 1.35, z), out: !G.inPoly(x, z, ring) }); };
+  const add = (x, z, c, s, len, dep, h, dist, kind, road, face) => { const w = G.near(x, z, G.WALL), cx = Math.floor(x / 8), cz = Math.floor(z / 8); out.push({ x, z, len, dep, rot: -Math.atan2(s, c), h, s: r(), c: r(), k: r(), cell: hash(cx, cz), face: face || 0, kind, road, d: dist, west: w.side > 0, wd: w.d, mid: Math.hypot((x - 40) / 1.35, z), out: !G.inPoly(x, z, ring) }); };
   const [A0, A1, B0, B1] = lite ? [-428, 338, -212, 245] : [-455, 366, -246, 268]; let dist = null; const where = (x, z) => { if (!(dist && G.inPoly(x, z, dist.p))) dist = G.districtAt(x, z); return dist; };
   const roads = G.ROADS.filter(q => q.c > 0).sort((a, b) => a.c - b.c);
   for (const q of roads) {
@@ -55,7 +55,7 @@ export function plots(M, blocks, lite) {
         const c = dx / l, n = dz / l; if (r() < K[6]) { s += 1.2; continue; }
         let dep = K[2], o, x, z, ok = false; for (const [a, b] of [[1, 1], [0.7, 1], [1, 0.7], [0.62, 0.7], [0.45, 0.72]]) { const e = len * a; if (e < 0.95) break; dep = K[2] * b; o = side * (G.ROADW[q.c] / 2 + 0.3 + dep / 2); x = ax + c * e / 2 - n * o; z = az + n * e / 2 + c * o; if (fits(x, z, c, n, e, dep)) { len = e; ok = true; break; } }
         if (!ok) { s += 0.5; continue; }
-        stamp(x, z, c, n, len, dep); add(x, z, c, n, len - 0.03, dep, (K[3] + r() * K[4]) * B[1] * (q.c < 3 ? 1.1 : 1), D, type, q.c);
+        stamp(x, z, c, n, len, dep); add(x, z, c, n, len - 0.03, dep, (K[3] + r() * K[4]) * B[1] * (q.c < 3 ? 1.1 : 1), D, type, q.c, side > 0 ? 2 : 1);
         if (type === 'block' && r() < (lite ? 0.12 : 0.4)) { const w = 0.95, e = 1.5, oo = side * (Math.abs(o) + dep / 2 + e / 2), X = ax + c * len / 2 - n * oo, Z = az + n * len / 2 + c * oo; if (fits(X, Z, -n, c, e, w)) { stamp(X, Z, -n, c, e, w); add(X, Z, -n, c, e, w, (K[3] + r() * 0.3) * B[1] * 0.88, D, 'yard', 9); } } // the wings around Berlin's back courtyards
         s += len + K[5] * (0.7 + r() * 0.6);
       }

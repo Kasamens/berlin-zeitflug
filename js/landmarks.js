@@ -3,6 +3,7 @@
 import { EDGE_MODELS } from './edge_models.js';
 import * as T from '../vendor/three/three.module.js';
 import { rng } from './geo.js';
+import { flood } from './look.js';
 
 const PI = Math.PI;
 class Build {
@@ -41,7 +42,7 @@ class Build {
     const g = new T.Group(), M = MATS; for (const k in this.b) { const [P, N, C] = this.b[k]; if (!P.length) continue; const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); q.setAttribute('color', new T.Float32BufferAttribute(C, 3)); const m = new T.Mesh(q, M[k]); m.castShadow = k !== 'glow'; m.receiveShadow = true; g.add(m); } return g;
   }
 }
-const MATS = { matte: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: T.DoubleSide }), shine: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.55, side: T.DoubleSide }), glow: new T.MeshBasicMaterial({ vertexColors: true }) };
+const MATS = { matte: flood(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: T.DoubleSide })), shine: flood(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.55, side: T.DoubleSide })), glow: new T.MeshBasicMaterial({ vertexColors: true }) };
 const sand = '#dcc9a0', stone = '#cdbf9f', soot = '#7d7266', gold = '#e8b53a', copper = '#7fb09a', brick = '#a5513a', slate = '#5d646b';
 
 function horses(b, x, y, z, s) { // the Quadriga: four horses, a chariot, the goddess with her staff
