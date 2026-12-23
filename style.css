@@ -69,7 +69,7 @@ dialog .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px 0; }
   .places .tall { flex-wrap: wrap; } .places .tall div { flex: 1 1 calc(100% - 60px); } .places .tall button { margin: 0 0 4px 42px; }
   #where { bottom: 84px; padding: 6px 10px 5px; border-left-width: 8px; max-width: 176px; } .touch #where { left: 82px; right: 142px; transform: none; width: auto; max-width: none; } #where strong { font-size: 20px; } .touch #where em { display: none; } .riding #where { display: none; } #ride { top: auto; bottom: 80px; left: 10px; width: min(460px, calc(100% - 20px)); } #ride h2 { font-size: 28px; } #ride p { font-size: 14px; line-height: 1.4; } #ride .in { padding-top: 8px; }
   #hud header { top: 10px; left: 10px; right: 10px; } #rank { width: 150px; padding: 8px 10px; } #rank strong { font-size: 22px; } nav { gap: 6px; flex-wrap: wrap; justify-content: end; } nav button { padding: 6px 10px; font-size: 14px; }
-  #toast { top: 112px; }
+  #toast { top: 112px; } .zoom { bottom: 150px; }
   #mapwrap { width: 150px; right: 10px; top: 112px; } #riddle { left: 10px; top: 112px; width: calc(100vw - 180px); max-width: 230px; padding: 8px 10px 0; font-size: 14px; line-height: 1.35; } .landed #mapwrap { display: none; }
   #era { bottom: 10px; padding: 4px; } #era button { font-size: 17px; } #era small { display: none; } #era button { min-height: 58px; } #stick, #lift { bottom: 82px; } .touch #prompt { bottom: 212px; } #prompt { bottom: 160px; }
   #panel { left: 8px; right: 8px; width: auto; top: 44%; bottom: 74px; } #panel .top { padding: 12px 14px 10px; } #panel .in { padding: 12px 14px 16px; } #panel h2 { font-size: 28px; } #panel .foot { padding: 8px 14px; } #labels button { font-size: 16px; }

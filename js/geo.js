@@ -11,6 +11,9 @@ const boxed = p => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; p.forEach(v => { 
 export const NAMES = [...RAW.names, ...OUTER.names], ROADW = [1.7, 1.5, 1.25, 1.0, 0.74, 0.8]; // width by class: motorway, main, secondary, tertiary, residential, pedestrian
 export const ROADS = RAW.roads.map(r => ({ c: r[0], n: r[1], p: un(r, 2) }));
 export const DISTRICTS = OUTER.kiez.map(k => { const p = un(k, 2); return { name: k[0], boro: k[1], p, box: boxed(p) }; });
+// today's 12 districts (Bezirke), each made of several neighbourhoods (Ortsteile): a name point and the borders between them
+export const BEZIRKE = [...new Set(DISTRICTS.map(d => d.boro))].map(name => { let x = 0, z = 0, w = 0; DISTRICTS.filter(d => d.boro === name).forEach(d => { const a = (d.box[1] - d.box[0]) * (d.box[3] - d.box[2]); x += (d.box[0] + d.box[1]) / 2 * a; z += (d.box[2] + d.box[3]) / 2 * a; w += a; }); return { name, x: x / w, z: z / w }; });
+let seams; export function bezirkLines() { return seams || (seams = DISTRICTS.flatMap(d => d.p.flatMap((a, i) => { const b = d.p[(i + 1) % d.p.length], l = a.distanceTo(b); if (!l) return []; const nx = (b.y - a.y) / l * 1.5, nz = (a.x - b.x) / l * 1.5, mx = (a.x + b.x) / 2, mz = (a.y + b.y) / 2, p = districtAt(mx + nx, mz + nz), q = districtAt(mx - nx, mz - nz); return p && q && p.boro !== q.boro ? [[a, b]] : []; }))); }
 export const RIVERS = Object.values(RAW.rivers).map(r => [un(r, 1), r[0] / 10]);
 export const LAKES = RAW.lakes.map(l => un(l, 1)), GREENS = RAW.green.map(g => ({ k: g[0], p: un(g, 1) }));
 GREENS.unshift({ k: 'm', p: [[52.555, 13.256], [52.5655, 13.259], [52.5655, 13.309], [52.56, 13.319], [52.5545, 13.31], [52.553, 13.29]].map(xz) }); // the airfield at Tegel

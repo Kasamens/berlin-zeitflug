@@ -46,7 +46,7 @@ export const PLACES = [
     era: {
       10: 'Quiet gardens behind the ministries on Wilhelmstrasse. The memorial does not exist yet.',
       28: 'Still the gardens of the government quarter. In five years the men who take over these ministries will begin to persecute, and then to murder, Europe’s Jews.',
-      45: 'Hitler’s ruined chancellery lies just to the south-east. From this district, officials organised the murder of six million Jews.',
+      45: 'Hitler’s ruined chancellery lies just to the south-east. From these streets, officials organised the murder of six million Jews.',
       78: 'An empty strip of sand between two walls. The border runs through here.',
       89: 'The border strip is open for the first time in 28 years. A citizens’ campaign for a memorial has already begun in West Berlin.',
       26: '2,711 concrete blocks stand on sloping ground, designed by Peter Eisenman. Walk in and the city’s noise fades. An information centre underneath tells the stories of families and individuals.' },
@@ -198,7 +198,7 @@ export const PLACES = [
     names: { 10: 'Alexanderplatz', 28: 'Alexanderplatz', 45: 'Alexanderplatz' },
     era: {
       10: 'No tower yet: just the old Marienviertel, a maze of narrow streets around the medieval church. The square is named after the Russian Tsar Alexander I.',
-      28: 'Alfred Döblin is writing “Berlin Alexanderplatz”, about an ex-convict trying to stay honest in this rough, noisy district. It is published in 1929.',
+      28: 'Alfred Döblin is writing “Berlin Alexanderplatz”, about an ex-convict trying to stay honest in this rough, noisy part of town. It is published in 1929.',
       45: 'Most of the old quarter is destroyed. What survives is later cleared away for a wide socialist centre.',
       78: 'East Germany’s showpiece, opened in October 1969. When the sun shines, a cross appears on the steel sphere. Berliners joke that it is “the Pope’s revenge” on the atheist state.',
       89: 'On 4 November hundreds of thousands of people filled Alexanderplatz to demand free speech and free elections. Five days later the Wall opened.',
@@ -248,7 +248,7 @@ export const PLACES = [
   { id: 'kotti', name: 'Kottbusser Tor', en: 'Kreuzberg', ll: [52.4992, 13.4181], r: 5.5, year: 1902, kind: 'Neighbourhood',
     era: {
       10: 'Kreuzberg is packed with tenements: homes at the front, workshops in the courtyards. The first U-Bahn line has rattled past on stilts since 1902.',
-      28: 'One of the most crowded districts in Europe. Many flats have no bathroom, and the toilet is on the stairs.',
+      28: 'One of the most crowded neighbourhoods in Europe. Many flats have no bathroom, and the toilet is on the stairs.',
       45: 'In the American sector, close to the new line with the Soviets.',
       78: 'A forgotten corner with the Wall on three sides. Rents are low, so workers from Turkey, students and punks move in and make it their own.',
       89: 'Suddenly Kreuzberg is not at the edge but in the middle of the city.',
@@ -299,7 +299,7 @@ export const PLACES = [
     names: { 10: 'Große Frankfurter Straße', 28: 'Große Frankfurter Straße', 45: 'Große Frankfurter Straße' },
     era: {
       10: 'An old road east towards Frankfurt an der Oder, lined with crowded tenements.',
-      28: 'A crowded working-class district. In the next few years Communists and Nazis will fight each other in streets like these.',
+      28: 'A crowded working-class neighbourhood. In the next few years Communists and Nazis will fight each other in streets like these.',
       45: 'Almost completely destroyed. Volunteers, many of them women, sort the bricks by hand.',
       78: 'The GDR’s grand boulevard: “workers’ palaces” with tiles, lifts and central heating. It was called Stalinallee until 1961. A workers’ uprising began on its building sites in June 1953. Soviet tanks crushed it.',
       89: 'Tanks and marching bands paraded down the avenue on 7 October for the GDR’s 40th birthday. It was the last one.',
