@@ -24,6 +24,7 @@ Then open http://localhost:8820.
 | `js/edge_places.js`, `js/edge_models.js` | Words and models for the twelve places added with the whole-city map |
 | `js/districts.js` | The words for the 27 inner neighbourhoods and the 27 Ringbahn stations, with their old names |
 | `js/sources.js` | The Sources page: which web page backs up which fact |
+| `js/tour.js` | The 60-second first flight, and the one-line tips after it |
 | `js/suburbs.js` | The words for the 70 outer neighbourhoods, and how much of each was built by which year |
 | `data/outer.json` | The same for the rest of Berlin: all 97 neighbourhoods, city limits, S-Bahn lines, the border around West Berlin |
 | `data/map.json` | The finely drawn inner city: real streets, water, parks, railways and district borders, from OpenStreetMap |

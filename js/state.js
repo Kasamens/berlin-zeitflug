@@ -1,7 +1,7 @@
 // Progress, kept only in this browser.
 import { KIEZE, RING } from './districts.js';
 import { PLACES, CARDS, RIDDLES, ERAS, RANKS } from './data.js';
-const KEY = 'berlin:v1', blank = () => ({ seen: {}, stamps: {}, cards: [], riddles: [], kiez: [], ring: [], halts: [], told: ['26'] });
+const KEY = 'berlin:v1', blank = () => ({ seen: {}, stamps: {}, cards: [], riddles: [], kiez: [], ring: [], halts: [], told: ['26'], tour: false, tips: [] });
 let s = blank(); try { s = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: play without saving */ }
 export const S = {
   get d() { return s; },
