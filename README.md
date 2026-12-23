@@ -23,6 +23,7 @@ Then open http://localhost:8820.
 | `js/data.js` | All the words: years, places, questions, postcards, riddles, ranks. Start here to add or correct content. |
 | `js/edge_places.js`, `js/edge_models.js` | Words and models for the twelve places added with the whole-city map |
 | `js/districts.js` | The words for the 27 inner neighbourhoods and the 27 Ringbahn stations, with their old names |
+| `js/sources.js` | The Sources page: which web page backs up which fact |
 | `js/suburbs.js` | The words for the 70 outer neighbourhoods, and how much of each was built by which year |
 | `data/outer.json` | The same for the rest of Berlin: all 97 neighbourhoods, city limits, S-Bahn lines, the border around West Berlin |
 | `data/map.json` | The finely drawn inner city: real streets, water, parks, railways and district borders, from OpenStreetMap |
@@ -44,6 +45,8 @@ The Holocaust memorial, Bernauer Straße, the House of the Wannsee Conference, t
 ## What is accurate
 
 Places, streets, water, parks, railways, district borders and the Wall use real coordinates. Streets, water and borders follow today’s map in every year, so a street built after 1945 also shows in 1910. Landmarks are larger than life and ordinary houses are invented. Trains run faster than real ones. S-Bahn lines are drawn above ground only, so the north-south tunnel is missing and some lines are split in two. The border around West Berlin follows today’s city limits, so small land swaps such as West Staaken are left out. When outer neighbourhoods were built up is an estimate for each one.
+
+The main facts were checked in December 2026. The Sources tab in the passport links the pages used. Small details and anecdotes without a link there were not checked one by one.
 
 ## Licences
 

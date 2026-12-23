@@ -79,3 +79,5 @@ dialog .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px 0; }
 
 .zoom { position: absolute; right: 18px; bottom: 96px; display: grid; gap: 6px; } .zoom button { width: 44px; height: 44px; font-size: 24px; line-height: 1; padding: 0; } .zoom button:disabled { opacity: .45; }
 dialog .boro { font-size: 24px; margin: 22px 0 4px; } dialog .boro:first-child { margin-top: 0; } dialog .boro small { font-size: 16px; color: var(--mut); }
+.src p { margin: 0 0 12px; max-width: 68ch; } .src ul { margin: 0 0 8px; padding: 0; list-style: none; } .src li { padding: 6px 0; border-bottom: 1px solid #d8d4c4; overflow-wrap: anywhere; } .src small { color: var(--mut); margin-left: 6px; }
+button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

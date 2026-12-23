@@ -12,7 +12,7 @@ export const ERAS = [
     text: 'Since 1961 the Wall has surrounded West Berlin. East Berlin is the capital of the GDR. West Berlin is an island inside it.' },
   { k: '89', label: 'Nov 1989', name: 'The Wall opens', pop: 'about 3.4 million people across both halves', need: 0,
     text: 'On the night of 9 November 1989, after weeks of protest in the East and a muddled press conference, crowds push through the checkpoints. People climb the Wall and start chipping at it.' },
-  { k: '26', label: 'Today', name: 'Berlin now', pop: 'about 3.8 million people', need: 0,
+  { k: '26', label: 'Today', name: 'Berlin now', pop: 'about 3.7 million people', need: 0,
     text: 'The capital of a united Germany. Old, rebuilt and brand-new buildings stand side by side, and the scars are left visible on purpose.' },
 ];
 
@@ -83,7 +83,7 @@ export const PLACES = [
       78: 'The architect Egon Eiermann wanted to clear the ruin. Berliners protested, so it stayed, with his new blue-glass church beside it (1961).',
       89: 'This is the heart of West Berlin. East Berliners pour onto the Ku’damm with their 100 marks of “welcome money”.',
       26: 'The ruin is a warning against war. A golden crack in the steps remembers the people killed in the attack on the Christmas market here in December 2016.' },
-    facts: ['Berlin nicknames: the ruin is the “hollow tooth”, the new church and tower are the “powder compact and lipstick”.', 'More than 20,000 pieces of blue glass, made in Chartres in France, light the new church.'],
+    facts: ['Berlin nicknames: the ruin is the “hollow tooth”, the new church and tower are the “powder compact and lipstick”.', 'Many thousands of pieces of blue glass, made in Chartres in France, light the new church.'],
     quiz: [
       { q: 'Why was the broken tower kept?', o: ['Berliners protested against removing it', 'It was too expensive to remove', 'It was hidden by the Wall'], why: 'The architect wanted it gone, but public protest saved it as a warning against war.' },
       { q: 'What colour is the light in the new church?', o: ['Blue', 'Red', 'Gold'], why: 'The honeycomb walls hold thousands of pieces of blue glass.' }] },
@@ -105,7 +105,7 @@ export const PLACES = [
       28: 'The Deutsches Stadion, opened in 1913, sits here in a hollow in the ground.',
       45: 'Built for the 1936 Olympics, which the Nazis used as propaganda. The Black American athlete Jesse Owens won four gold medals here in front of them. The stadium survived the war almost whole.',
       78: 'The British military have their headquarters next door. Hertha BSC play here.',
-      89: 'Two days after the Wall opened, Hertha played here and thousands of East Berliners came for free.',
+      89: 'Two days after the Wall opened, Hertha played here in front of fans from both halves of the city.',
       26: 'Modernised with a ring-shaped roof. It hosted the World Cup final in 2006 and the Euro final in 2024. Usain Bolt set his 100-metre world record of 9.58 seconds on its blue track in 2009.' },
     facts: ['The pitch lies about 12 metres below ground level.', 'A street beside the stadium is called Jesse-Owens-Allee.'],
     quiz: [
@@ -326,7 +326,7 @@ export const PLACES = [
 
 // Postcards to catch in the air. cat sets the colour.
 export const CARDS = [
-  { id: 'wurst', cat: 'Food', ll: [52.5065, 13.3060], t: 'Currywurst', d: 'In September 1949 Herta Heuwer mixed ketchup, curry powder and spices at her snack stand in Charlottenburg. Order it “mit” or “ohne Darm”: with or without skin.' },
+  { id: 'wurst', cat: 'Food', ll: [52.5065, 13.3060], t: 'Currywurst', d: 'In September 1949, the story goes, Herta Heuwer mixed tomato, curry powder and spices into the first sauce at her snack stand in Charlottenburg. Hamburg and the Ruhr claim the invention too. Order it “mit” or “ohne Darm”: with or without skin.' },
   { id: 'doner', cat: 'Food', ll: [52.4975, 13.4120], t: 'Döner Kebab', d: 'Turkish Berliners turned a plate dish into street food in bread in the early 1970s. Who was first is still disputed. Say “mit allem”: with everything.' },
   { id: 'pfannkuchen', cat: 'Language', ll: [52.4860, 13.3450], t: 'Ich bin ein Berliner', d: 'Elsewhere in Germany a “Berliner” is a jam doughnut. In Berlin it is called a “Pfannkuchen”. So when Kennedy said the line in 1963, nobody here heard “I am a doughnut”.' },
   { id: 'pfand', cat: 'Daily life', ll: [52.5300, 13.4100], t: 'Pfand', d: 'Bottles carry a deposit of 8 to 25 cents. If you don’t want to return yours, stand it next to the bin, not in it, for people who collect them.' },
@@ -341,9 +341,9 @@ export const CARDS = [
   { id: 'trabi', cat: 'Daily life', ll: [52.5215, 13.4300], t: 'The Trabi', d: 'East Germany’s small car had a body made of cotton-reinforced plastic. Many families waited more than ten years for one. On 9 November 1989 they rolled west through cheering crowds.' },
   { id: 'mate', cat: 'Food', ll: [52.4950, 13.4350], t: 'Club-Mate', d: 'A fizzy tea drink with caffeine. It comes from Bavaria, but Berlin’s hackers and club-goers made it their own.' },
   { id: 'weisse', cat: 'Food', ll: [52.5310, 13.3780], t: 'Berliner Weisse', d: 'A sour wheat beer, usually served with a shot of syrup: red (raspberry) or green (woodruff).' },
-  { id: 'berlinale', cat: 'Ideas', ll: [52.5078, 13.3700], t: 'Berlinale', d: 'The film festival began in 1951 as a “window on the free world” in West Berlin. The top prize is, of course, a Golden Bear.' },
-  { id: 'karneval', cat: 'Music', ll: [52.4925, 13.3920], t: 'Karneval der Kulturen', d: 'A street carnival held in Kreuzberg around Whitsun since 1996. It celebrates the many cultures that make up the city.' },
-  { id: 'stolper', cat: 'Remembrance', ll: [52.5005, 13.4080], t: 'Stolpersteine', d: 'Small brass plates in the pavement mark the last chosen homes of people murdered or driven out by the Nazis. The artist Gunter Demnig began the project in the 1990s. Berlin has more than 10,000.' },
+  { id: 'berlinale', cat: 'Ideas', ll: [52.5078, 13.3700], t: 'Berlinale', d: 'The film festival began in 1951 as a “showcase of the free world” in West Berlin. The top prize is, of course, a Golden Bear.' },
+  { id: 'karneval', cat: 'Music', ll: [52.4925, 13.3920], t: 'Karneval der Kulturen', d: 'A street festival at Whitsun, held since 1996. It grew up in Kreuzberg, and the big parade has lately gone through Friedrichshain. It celebrates the many cultures that make up the city.' },
+  { id: 'stolper', cat: 'Remembrance', ll: [52.5005, 13.4080], t: 'Stolpersteine', d: 'Small brass plates in the pavement mark the last chosen homes of people murdered or driven out by the Nazis. The artist Gunter Demnig began the project in the 1990s. Berlin has more than 8,000.' },
   { id: 'amo', cat: 'Ideas', ll: [52.5110, 13.3870], t: 'Anton Wilhelm Amo', d: 'Born in what is now Ghana around 1703, brought to Germany as a child, and later a philosopher who taught at German universities. In August 2025 a street in Mitte with an old racist name was renamed after him.' },
   { id: 'ayim', cat: 'Ideas', ll: [52.5005, 13.4400], t: 'May Ayim', d: 'An Afro-German poet and activist (1960–1996). The riverbank here once honoured the founder of a slave-trading fort in today’s Ghana. Since 2010 it has carried her name instead.' },
   { id: 'litfass', cat: 'Ideas', ll: [52.5262, 13.4060], t: 'Litfaßsäule', d: 'The round advertising column is a Berlin invention. The printer Ernst Litfaß put up the first ones in 1855 because he was tired of posters stuck everywhere.' },
@@ -362,7 +362,7 @@ export const RIDDLES = [
   { place: 'gate', era: ['89'], q: 'A few days ago people danced on the Wall in front of me. I reopen just before Christmas. Find me in that year.', hint: 'Twelve columns and a chariot. Era: Nov 1989.' },
   { place: 'schloss', era: ['78', '89'], q: 'Bronze mirrors outside. A parliament and a bowling alley inside. I existed for only one generation.', hint: 'On the river island, where a palace used to be. Era: 1978 or 1989.' },
   { place: 'bernauer', era: ['78'], q: 'I am a church nobody can enter, stranded between two walls. I will not last much longer.', hint: 'Bernauer Straße, in the north. Era: 1978.' },
-  { place: 'oberbaum', era: ['45'], q: 'My own army blew out my middle. Trains will not cross me again for fifty years.', hint: 'A bridge with towers. Era: 1945.' },
+  { place: 'oberbaum', era: ['45'], q: 'My own army blew out my middle. They wanted to stop the Red Army with it. Find me broken.', hint: 'A bridge with towers. Era: 1945.' },
   { place: 'column', era: ['45'], q: 'I stand in a park without trees. People are growing cabbages around me.', hint: 'A golden figure on a column in the Tiergarten. Era: 1945.' },
   { place: 'potsdamer', era: ['28'], q: 'A policeman sits in my five-sided tower and tells all of Berlin when to stop.', hint: 'The busiest square in the city. Era: 1928.' },
   { place: 'column', era: ['10', '28'], q: 'I will move house in 1938. Find me at my first address.', hint: 'Look right in front of the Reichstag. Era: 1910 or 1928.' },
