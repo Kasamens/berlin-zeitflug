@@ -25,7 +25,7 @@ export function makeTour(a) { // a: what the tour needs from the game, see main.
     end() { const w = tour.on; tour.on = false; el.hidden = true; body.classList.remove('touring'); delete body.dataset.tour; delete gate.el.dataset.goal; S.d.tour = true; S.save(); quiet = 6; if (w) a.ended(); },
     // one tip at a time, each only once
     tips(dt) {
-      if (tour.on || S.d.tips.length > 3) return; if ((quiet -= dt) > 0 || a.busy()) return;
+      if (tour.on || S.d.tips.length > 5) return; if ((quiet -= dt) > 0 || a.busy()) return;
       const t = a.near().find(([k, yes]) => yes && !S.d.tips.includes(k)); if (!t) return; S.d.tips.push(t[0]); S.save(); quiet = 14; a.toast(t[2], t[3], 6000);
     },
   };
