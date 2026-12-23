@@ -1,0 +1,50 @@
+# Berlin Zeitflug
+
+A learning game about Berlin. You fly Akoo the parrot over a small 3D Berlin, land at 37 places, read what happened there, and answer questions for stamps. The map reaches the city limits: you can discover all 97 districts, ride the Ringbahn past its 27 stations, and take the S-Bahn lines out to the edge (124 stations in all). Fly high to go faster. You can travel to every year from the start: 1910, 1928, 1945, 1978, 1989 and today. (To lock a year behind stamps, raise its `need` number in `js/data.js`.) Changing the year changes the whole city, and the trains with it: steam in 1910, no trains in 1945, a line cut by the Wall in 1978.
+
+There are also 26 postcards to find in the air (food, language, music, people, remembrance) and 11 riddles that need the right place in the right year.
+
+**Play it: https://kasamens.github.io/berlin-zeitflug/** (works on phones too)
+
+## Run it
+
+There is no build step and no install.
+
+```bash
+python3 -m http.server 8820 --bind 127.0.0.1
+```
+
+Then open http://localhost:8820.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `js/data.js` | All the words: years, places, questions, postcards, riddles, ranks. Start here to add or correct content. |
+| `js/edge_places.js`, `js/edge_models.js` | Words and models for the twelve places added with the whole-city map |
+| `js/districts.js` | The words for the 27 inner districts and the 27 Ringbahn stations, with their old names |
+| `js/suburbs.js` | The words for the 70 outer districts, and how much of each was built by which year |
+| `data/outer.json` | The same for the rest of Berlin: all 97 districts, city limits, S-Bahn lines, the border around West Berlin |
+| `data/map.json` | The finely drawn inner city: real streets, water, parks, railways and district borders, from OpenStreetMap |
+| `js/geo.js` | Loads the map, plus the Wall and helpers for distances and areas |
+| `js/city.js` | Ground, houses, trees, sky and light for each year |
+| `js/outer.js` | Land, streets, lakes, houses, woods and the Wall outside the inner city |
+| `js/fabric.js`, `js/band.js` | Where houses and trees fit between the streets, bridges, long ribbons such as rivers and tracks |
+| `js/rails.js` | Ringbahn, S-Bahn, U-Bahn and trams: tracks, stations, trains, and which lines run in which year |
+| `js/landmarks.js` | One model per place, drawn differently per year |
+| `js/bird.js` | Akoo |
+| `js/state.js` | Saved progress (in the browser, key `berlin:v1`) and points |
+| `js/main.js` | Flying, camera, panels, quiz, districts, Ringbahn ride, passport, map |
+| `tools/make_map.py`, `tools/make_outer.py` | Turn raw OpenStreetMap downloads into the two map files. The game does not need them to run. |
+
+In a question, the first answer in `data.js` is always the correct one. The game shuffles them.
+
+The Holocaust memorial, Bernauer Straße, the House of the Wannsee Conference, the Soviet memorial and the Hohenschönhausen prison have no quiz on purpose. You read, and get the stamp.
+
+## What is accurate
+
+Places, streets, water, parks, railways, district borders and the Wall use real coordinates. Streets, water and borders follow today’s map in every year, so a street built after 1945 also shows in 1910. Landmarks are larger than life and ordinary houses are invented. Trains run faster than real ones. S-Bahn lines are drawn above ground only, so the north-south tunnel is missing and some lines are split in two. The border around West Berlin follows today’s city limits, so small land swaps such as West Staaken are left out. When outer districts were built up is an estimate per district.
+
+## Licences
+
+Three.js is MIT (`vendor/three/LICENSE`). Bebas Neue and Inter are under the SIL Open Font Licence (`fonts/`). Map data in `data/` is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License (ODbL). Keep that credit visible if you share the game.

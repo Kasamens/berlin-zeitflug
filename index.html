@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin Zeitflug</title>
+<meta name="claude:search" content="A 3D exploration game about Berlin. You fly a grey parrot over a miniature city, land at 37 landmarks, answer short questions for passport stamps, discover all 97 districts out to the city limits, ride the Ringbahn and the S-Bahn lines past their stations, and switch the whole city between 1910, 1928, 1945, 1978, November 1989 and today. It also has postcards to collect and time-travel riddles. A city history and culture learning game, like a playful interactive map or virtual tour.">
+<meta name="description" content="Fly a parrot over Berlin, travel through its history, and learn its landmarks and culture.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of Berlin. Use the Places list in the passport to travel without flying by hand."></canvas>
+<div id="labels"></div>
+<div id="flash" aria-hidden="true"><b></b><span></span></div>
+
+<section id="intro">
+  <div>
+    <h1>Berlin Zeitflug</h1>
+    <p>Fly over Berlin with Akoo the parrot. Land at 37 places, discover all 97 districts, ride the S-Bahn to the edge of the city, and turn back time to see the same city in 1910, 1928, 1945, 1978, 1989 and today.</p>
+    <p id="keys"></p>
+    <div class="row"><button id="start" class="go" disabled>Building the city…</button><button id="reset" class="plain" hidden>Start over</button></div>
+    <p class="note"><b>Zeitflug</b> (TSITE-flook): “time flight”. Streets, water, railways and borders are real, from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Landmarks are bigger than life, and the ordinary houses are invented.</p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <header>
+    <div id="rank"><strong></strong><span></span><i><b></b></i></div>
+    <div id="where"></div>
+    <nav><button id="bPass">Passport</button><button id="bRing">S-Bahn</button><button id="bSound" aria-pressed="false">Sound off</button><button id="bHelp">Help</button></nav>
+  </header>
+  <button id="mapwrap" aria-label="Open the big map"><canvas id="map" width="528" height="312"></canvas></button>
+  <aside id="riddle"><h2>Riddle</h2><p></p><button class="plain" id="hint">Hint</button></aside>
+  <section id="ride" hidden aria-label="S-Bahn ride"></section>
+  <div id="prompt" hidden><button class="go"></button></div>
+  <div id="era" role="group" aria-label="Choose a year"></div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="lift"><button id="up" aria-label="Fly higher">▲</button><button id="down" aria-label="Fly lower">▼</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<article id="panel" hidden aria-label="About this place"></article>
+<dialog id="dlg"></dialog>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
