@@ -35,6 +35,7 @@ Then open http://localhost:8820.
 | `js/wall.js` | The Berlin Wall with its round top and its graffiti |
 | `js/street.js` | Cars, buses and carts for each year, boats and street lamps |
 | `js/weather.js` | Rain, dust, snow and falling leaves |
+| `js/ambience.js`, `sounds/` | Real recordings for each year, with their sources and licences. Off until the player turns sound on |
 | `js/outer.js` | Land, streets, lakes, houses, woods and the Wall outside the inner city |
 | `js/fabric.js`, `js/band.js` | Where houses and trees fit between the streets, bridges, long ribbons such as rivers and tracks |
 | `js/rails.js` | Ringbahn, S-Bahn, U-Bahn and trams: tracks, stations, trains, and which lines run in which year |

@@ -1,3 +1,4 @@
+import { CLIPS } from './ambience.js';
 // The Sources page: where the facts in the texts were checked, December 2026.
 // [topic, [[what it backs up, address], ...]]
 export const CHECKED = 'December 2026';
@@ -103,5 +104,6 @@ export function sourcesHtml(esc) {
   return `<div class="src"><p>The main facts in the texts and quiz answers were compared with these pages in ${CHECKED}. Mistakes that turned up were corrected.</p>
 <p><b>What to be careful with.</b> Small details and anecdotes without a link here come from general knowledge and were not checked one by one. Sources sometimes disagree, for example about crowd sizes, or who made the first currywurst. Then the text says “about” or “is said to”. The ordinary houses, and how fast each outer neighbourhood grew, are estimates.</p>
 ${SOURCES.map(([t, l]) => `<h3 class="boro">${esc(t)}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <small>${u.split('/')[2].replace(/^www\./, '')}</small></li>`).join('')}</ul>`).join('')}
+<h3 class="boro">Sounds</h3><p>These are real recordings. Most were made later or in other places than the year you see, and each line says so. They were shortened, and their volume was changed.</p><ul>${CLIPS.map(([y, t, who, u, l]) => `<li>${esc(y)}: <a href="${u}" target="_blank" rel="noopener">${esc(t)}</a> <small>${esc(who)}, ${l ? `<a href="${l}" target="_blank" rel="noopener">${l.includes('zero') ? 'CC0' : 'CC BY 4.0'}</a>` : 'public domain'}</small></li>`).join('')}</ul>
 <h3 class="boro">Map</h3><ul><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Streets, water, railways and borders: © OpenStreetMap contributors</a> <small>ODbL licence</small></li></ul></div>`;
 }
