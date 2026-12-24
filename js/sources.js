@@ -1,4 +1,5 @@
 import { FOLK } from './stories.js';
+import { tr } from './i18n.js';
 const MORE = [['Yevgeny Khaldei’s family', 'https://en.wikipedia.org/wiki/Yevgeny_Khaldei'], ['Ruth Andreas-Friedrich, Righteous Among the Nations', 'https://collections.yadvashem.org/en/righteous/4065948'], ['Claire Waldoff and Olly von Roeder', 'https://en.wikipedia.org/wiki/Claire_Waldoff'], ['Sigmund Jähn and the Sandman', 'https://de.wikipedia.org/wiki/Sigmund_J%C3%A4hn'], ['Margot Friedländer’s family', 'https://en.wikipedia.org/wiki/Margot_Friedl%C3%A4nder'], ['Rostropovich and his citizenship', 'https://www.dailymaverick.co.za/article/2019-11-09-on-tearing-down-this-wall-and-playing-bach/'], ['Erich Kästner at the book burning', 'https://www.deutschland.de/en/topic/culture/erich-kaestner-author-portrait']];
 import { CLIPS } from './ambience.js';
 // The Sources page: where the facts in the texts were checked, December 2026.
@@ -89,6 +90,14 @@ export const SOURCES = [
     ['Halensee and the Lunapark', 'https://www.berlin.de/ba-charlottenburg-wilmersdorf/ueber-den-bezirk/freiflaechen/gewaesser/artikel.111007.php'],
     ['Sonnenallee station', 'https://en.wikipedia.org/wiki/Berlin_Sonnenallee_station'],
   ]],
+  ['The ring tour', [
+    ['Thälmann-Park and the old gasworks', 'https://www.berlin.de/ba-pankow/politik-und-verwaltung/aemter/strassen-und-gruenflaechenamt/gruenflaechen/ausstellung/artikel.1513035.php'],
+    ['The gasometers, blown up in 1984', 'https://www.berlin.de/museum-pankow/aktuelles/historie-ausstellungen/2014/artikel.288652.php'],
+    ['The water tower at Ostkreuz', 'https://www.entwicklungsstadt.de/wasserturm-am-ostkreuz-was-wird-aus-dem-markanten-berliner-wahrzeichen/'],
+    ['Molecule Man', 'https://www.berlin.de/en/attractions-and-sights/3559829-3104052-molecule-man.en.html'],
+    ['The ICC', 'https://www.berlin.de/ba-charlottenburg-wilmersdorf/ueber-den-bezirk/kultur-und-wissenschaft/veranstaltungsorte/artikel.1182217.php'],
+    ['The Westhafen', 'https://www.visitberlin.de/en/westhafen-west-harbour-behala'],
+  ]],
   ['Culture and daily life', [
     ['Currywurst, and who invented it', 'https://www.dpma.de/english/our_office/publications/background/food-drink/spirit-currywurst/index.html'],
     ['Ampelmännchen', 'https://www.ampelmann.de/en/a-brand-with-a-history/the-development-of-the-east-german-ampelmaennchen'],
@@ -103,10 +112,11 @@ export const SOURCES = [
   ]],
 ];
 export function sourcesHtml(esc) {
-  return `<div class="src"><p>The main facts in the texts and quiz answers were compared with these pages in ${CHECKED}. Mistakes that turned up were corrected.</p>
-<p><b>What to be careful with.</b> Small details and anecdotes without a link here come from general knowledge and were not checked one by one. Sources sometimes disagree, for example about crowd sizes, or who made the first currywurst. Then the text says “about” or “is said to”. The ordinary houses, and how fast each outer neighbourhood grew, are estimates.</p>
-${SOURCES.map(([t, l]) => `<h3 class="boro">${esc(t)}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <small>${u.split('/')[2].replace(/^www\./, '')}</small></li>`).join('')}</ul>`).join('')}
-<h3 class="boro">People to meet</h3><ul>${[...FOLK.map(w => [w.name, w.src[1]]), ...MORE].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <small>${u.split('/')[2].replace(/^www\./, '')}</small></li>`).join('')}</ul>
-<h3 class="boro">Sounds</h3><p>These are real recordings. Most were made later or in other places than the year you see, and each line says so. They were shortened, and their volume was changed.</p><ul>${CLIPS.map(([y, t, who, u, l]) => `<li>${esc(y)}: <a href="${u}" target="_blank" rel="noopener">${esc(t)}</a> <small>${esc(who)}, ${l ? `<a href="${l}" target="_blank" rel="noopener">${l.includes('zero') ? 'CC0' : 'CC BY 4.0'}</a>` : 'public domain'}</small></li>`).join('')}</ul>
-<h3 class="boro">Map</h3><ul><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Streets, water, railways and borders: © OpenStreetMap contributors</a> <small>ODbL licence</small></li></ul></div>`;
+  return `<div class="src"><p>${tr('The main facts in the texts and quiz answers were compared with these pages in December 2026. Mistakes that turned up were corrected.')}</p>
+<p><b>${tr('What to be careful with.')}</b> ${tr('Small details and anecdotes without a link here come from general knowledge and were not checked one by one. Sources sometimes disagree, for example about crowd sizes, or who made the first currywurst. Then the text says “about” or “is said to”. The ordinary houses, and how fast each outer neighbourhood grew, are estimates.')}</p>
+<p>${tr('The German texts are a translation in simple German. A native speaker has not checked them yet.')}</p>
+${SOURCES.map(([t, l]) => `<h3 class="boro">${esc(tr(t))}</h3><ul>${l.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <small>${u.split('/')[2].replace(/^www\./, '')}</small></li>`).join('')}</ul>`).join('')}
+<h3 class="boro">${tr('People to meet')}</h3><ul>${[...FOLK.map(w => [w.name, w.src[1]]), ...MORE].map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <small>${u.split('/')[2].replace(/^www\./, '')}</small></li>`).join('')}</ul>
+<h3 class="boro">${tr('Sounds')}</h3><p>${tr('These are real recordings. Most were made later or in other places than the year you see, and each line says so. They were shortened, and their volume was changed.')}</p><ul>${CLIPS.map(([y, t, who, u, l]) => `<li>${esc(y)}: <a href="${u}" target="_blank" rel="noopener">${esc(t)}</a> <small>${esc(who)}, ${l ? `<a href="${l}" target="_blank" rel="noopener">${l.includes('zero') ? 'CC0' : 'CC BY 4.0'}</a>` : 'public domain'}</small></li>`).join('')}</ul>
+<h3 class="boro">${tr('Map')}</h3><ul><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Streets, water, railways and borders: © OpenStreetMap contributors</a> <small>ODbL licence</small></li></ul></div>`;
 }

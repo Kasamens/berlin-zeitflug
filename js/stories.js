@@ -54,3 +54,16 @@ export const FOLK = [
   { id: 'friedlaender', name: 'Margot Friedländer', what: 'Survivor and witness', era: 5, quiet: true, ll: [52.4995, 13.4243], coat: '#8c2f39', hair: '#e6e2da',
     t: 'She was born in Berlin in 1921. In 1943 the Gestapo arrested her brother, and her mother went with him. Both were murdered. Margot hid in the city until 1944, was caught, and survived the Theresienstadt camp. At 88 she came back from New York to live here, and told her story in schools until she died in May 2025, aged 103. Her message was: “Be human.”', src: ['Berlin.de', 'https://www.berlin.de/en/news/9646198-5559700-holocaust-survivor-margot-friedlaender-d.en.html'] },
 ];
+
+// The ring tour: one lap clockwise in the window seat, with nine stops. s: number of the station in RING (districts.js).
+export const RINGTOUR = [
+  { s: 0, t: 'You sit on the city side of the train. While the Wall stood, this was the last ring stop in the West. One stop north of here is Bornholmer Straße, where the first crossing opened completely on 9 November 1989.' },
+  { s: 3, t: 'The park on the city side was a gasworks until 1981. The GDR blew up the old gasometers in 1984, although people protested, and built homes and a park. A bronze head of the communist Ernst Thälmann, 14 metres high, has stood there since 1986.' },
+  { s: 7, t: 'Look for the dark tower with a roof like an old army helmet. It was finished in 1912 and held water for steam engines. It worked until the 1980s, and nobody has used it since.' },
+  { s: 8, t: 'You have just crossed the Spree. In the river stand three giant figures full of holes, the Molecule Man of 1999. They are 30 metres tall and mark the point where Friedrichshain, Kreuzberg and Treptow meet. The next part of the ring was cut by the Wall for 36 years.' },
+  { s: 12, t: 'You have passed a field larger than Monaco. It was a parade ground, then an airport, and now people fly kites on the runway. In 1948 and 1949 planes landed there every few minutes to feed West Berlin.' },
+  { s: 16, t: 'The motorway now runs beside the train. It was planned in the 1950s, when people thought that everyone would drive. Under some of these stations lie U-Bahn lines that rich towns built before they had to join Berlin.' },
+  { s: 19, t: 'This is the top of the Ku’damm. From 1904 to 1933 people got off here for the Lunapark, with its water slides, dance halls and boxing matches. The lake is still there. The park is gone.' },
+  { s: 21, t: 'The silver giant is the ICC, a congress centre from 1979 that looks like a spaceship. It has been closed since 2014. Behind it stands the radio tower of 1926, which has a restaurant about 50 metres up.' },
+  { s: 25, t: 'Berlin’s largest port has been here since 1923. Ships brought grain, coal and building materials. One of the old grain stores now holds the newspaper collection of the State Library.' },
+];

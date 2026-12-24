@@ -4,6 +4,10 @@ A learning game about Berlin. You fly Akoo the parrot over a small 3D Berlin, la
 
 There are also 26 postcards to find in the air (food, language, music, people, remembrance) and 11 riddles that need the right place in the right year.
 
+- **Ring tour:** once around Berlin on the S41 in the window seat, nine stops with a story, a little over two minutes. Every other S-Bahn ride has a window seat too.
+- **Mystery of the day:** a new one every day, the same for everybody. Find the place and land there. Up to three stars, and each hint costs one.
+- **German mode:** all texts in simple German. Tap a word to see what it means in English. A native speaker has not checked the German yet.
+
 **Play it: https://kasamens.github.io/berlin-zeitflug/** (works on phones too)
 
 ## Run it
@@ -25,6 +29,10 @@ Then open http://localhost:8820.
 | `js/districts.js` | The words for the 27 inner neighbourhoods and the 27 Ringbahn stations, with their old names |
 | `js/sources.js` | The Sources page: which web page backs up which fact |
 | `js/stories.js` | The words for the four guided flights and the ten people to meet, with a source for each person |
+| `js/daily.js` | The 40 mysteries of the day, stars and days in a row |
+| `js/i18n.js`, `js/de.js` | Switching between English and German. German is only downloaded when someone uses it |
+| `js/de_places.js`, `js/de_areas.js`, `js/de_more.js`, `js/de_ui.js` | The German texts: places, neighbourhoods and stations, everything else, buttons |
+| `js/words.js`, `js/de_words.js` | Tap a German word to see its meaning, and the word list |
 | `js/more.js` | Guided flights, people, the then-and-now slider and the postcard picture |
 | `js/tour.js` | The 60-second first flight, and the one-line tips after it |
 | `js/suburbs.js` | The words for the 70 outer neighbourhoods, and how much of each was built by which year |
@@ -46,6 +54,8 @@ Then open http://localhost:8820.
 | `js/state.js` | Saved progress (in the browser, key `berlin:v1`) and points |
 | `js/main.js` | Flying, camera, panels, quiz, districts, Ringbahn ride, passport, map |
 | `tools/make_map.py`, `tools/make_outer.py` | Turn raw OpenStreetMap downloads into the two map files. The game does not need them to run. |
+
+The German files follow the same order as the English ones. If you change an English button or message, change its line in `js/de_ui.js` too, or German mode shows it in English. If you add or move a text in a list, do the same in the German file.
 
 In a question, the first answer in `data.js` is always the correct one. The game shuffles them.
 
